@@ -1,0 +1,11 @@
+# Runs next to a biramail install. Put the settings in warmup.env (see warmup.env.example).
+services:
+  warmup:
+    image: ghcr.io/batuyilmazer/biramail-warmup:latest
+    restart: unless-stopped
+    env_file: warmup.env
+    volumes:
+      - warmup-state:/var/lib/biramail-warmup
+
+volumes:
+  warmup-state:
